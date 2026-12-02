@@ -146,9 +146,6 @@ jobs:
           for output in $(grep -oP '^output "\K[^"]+(?=" \{)' ./outputs.tf); do
             tf_value=$(terraform output -raw "$output")
             echo "${output}=${tf_value}" >> "$GITHUB_OUTPUT"
-
-            pretty_name="${output//_/ }"
-            echo "Gefunden: **${pretty_name}** = ${tf_value}" >> "$GITHUB_STEP_SUMMARY"
           done
 
     outputs:
